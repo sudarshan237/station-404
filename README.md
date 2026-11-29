@@ -14,17 +14,21 @@ A no-build static website created for haX.baby 404 Hackathon, Transmission #002.
 
 ## Run locally
 
-1. Download or clone this repository.
+1. Clone or download this repository.
 2. Open `index.html` in a browser to inspect the archive homepage.
 3. For a real HTTP 404 test, deploy to a static host that serves root `404.html` with status 404. Opening an HTML file directly does not test HTTP status codes.
 
-## Deploy on Netlify
+## Deploy free on Netlify
 
-1. Import this public GitHub repository in Netlify, or use Netlify Drop.
-2. Leave the build command empty.
-3. Set the publish directory to the repository root (`.`).
-4. Deploy. Netlify automatically recognises a root-level `404.html` for unresolved paths.
-5. Do not add a catch-all rewrite to `/index.html`; that would turn missing pages into HTTP 200 responses.
+1. Sign in at [Netlify](https://app.netlify.com/).
+2. Choose **Add new project** (or **Add new site**) → **Import an existing project**.
+3. Choose **GitHub**, authorise Netlify if asked, and select `sudarshan237/station-404`.
+4. Set the production branch to `main`.
+5. Leave **Build command** empty. Set **Publish directory** to `.` (a single dot, meaning the repository root).
+6. Click **Deploy** and wait for the deploy to finish. Netlify will give you a public `*.netlify.app` URL.
+7. Do not add a catch-all rewrite to `/index.html`; that would turn missing pages into HTTP 200 responses.
+
+Netlify recognises a root-level `404.html` and serves it for unresolved paths with an HTTP 404 response.
 
 ## Verify the live deployment (Windows PowerShell)
 
@@ -43,7 +47,7 @@ Expected: homepage and assets return **200**; both invented paths return **404**
 ## Accessibility and interaction
 
 - Native range input and button are keyboard-operable.
-- Slider has an accessible label; status updates are announced.
+- Slider has an accessible label; signal status updates are announced.
 - Visible focus indicators are provided.
 - Reduced-motion preferences are respected.
 - No autoplay or audio.
